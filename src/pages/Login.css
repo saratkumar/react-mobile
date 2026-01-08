@@ -1,0 +1,57 @@
+:root{--bg:#f7fbff;--card:#ffffff;--accent-start:#06b6d4;--accent-end:#7c3aed;--accent-color:#7c3aed;--muted:#6b7280;--danger:#ef4444}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+html,body,#root{height:100%;margin:0}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:radial-gradient(1200px 600px at 10% 10%,rgba(124,58,237,0.06),transparent 20%),linear-gradient(180deg,var(--bg),#eef2ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@keyframes fadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0);} }
+
+/* Layout */
+.login-container{display:flex;flex-direction:column;min-height:100vh;align-items:center;justify-content:flex-start;padding:48px 20px;gap:20px}
+
+/* Two-column panel: left logo / right form */
+.login-panel{display:flex;flex-direction:row;align-items:center;gap:28px;width:100%;max-width:980px;margin-top:12px}
+.login-aside{flex:0 0 44%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(124,58,237,0.12),rgba(6,182,212,0.06));box-shadow:0 10px 30px rgba(15,23,42,0.06)}
+.login-aside img{width:96px;height:96px}
+.login-aside .tagline{margin:0;color:#0f172a;font-size:16px;font-weight:700}
+
+.login-card{background:var(--card);padding:26px;border-radius:16px;box-shadow:0 18px 40px rgba(2,6,23,0.08);width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;animation:fadeUp .36s ease .08s both}
+.login-card h2{margin:0;font-size:22px;color:#0f172a}
+.login-card label{display:block;font-size:13px;color:#374151;font-weight:600;margin-top:6px}
+.login-card input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e6edf3;margin-top:8px;font-size:15px;background:#fbfeff;transition:box-shadow .18s,border-color .18s,transform .12s}
+.login-card input::placeholder{color:#9aa3b2}
+.login-card input:focus{outline:none;border-color:rgba(124,58,237,0.45);box-shadow:0 20px 40px rgba(124,58,237,0.06);transform:translateY(-1px)}
+
+/* Primary action */
+.login-card button{margin-top:8px;padding:12px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));color:#fff;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .12s;box-shadow:0 12px 32px rgba(99,102,241,0.12)}
+.login-card button[disabled]{opacity:.6;cursor:default;box-shadow:none;transform:none}
+.login-card button:hover{box-shadow:0 18px 48px rgba(99,102,241,0.16);transform:translateY(-3px)}
+.login-card button:active{transform:translateY(-1px)}
+.login-card .hint{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.error{color:var(--danger);font-size:13px;text-align:center}
+
+/* Focus accessibility */
+.login-card input:focus-visible, .login-card button:focus-visible{outline:3px solid rgba(124,58,237,0.12);outline-offset:3px;border-radius:12px}
+
+/* Status & misc */
+.login-status{margin-top:12px;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(6,182,212,0.03),rgba(99,102,241,0.02));font-size:12px;color:#334155}
+.login-status code{background:#f1f5f9;padding:4px;border-radius:4px;font-size:11px}
+
+/* Responsive: two-column layout on larger screens */
+@media(min-width:900px){
+  .login-container{flex-direction:row;align-items:center;justify-content:center;padding:48px;gap:48px}
+  .login-hero{flex:1;max-width:520px;padding:40px 36px;border-radius:16px}
+  .login-hero img{width:112px;height:112px}
+  .login-card{max-width:420px;padding:28px}
+}
+
+/* Small tweaks for narrow screens */
+@media(max-width:420px){
+  .login-container{padding:20px 14px;justify-content:center;gap:12px;min-height:100vh}
+  .login-hero{padding:16px;gap:8px;border-radius:12px}
+  .login-hero img{width:72px;height:72px}
+  .login-hero .tagline{font-size:13px}
+  .login-card{padding:18px;box-shadow:0 8px 20px rgba(2,6,23,0.06);width:100%;margin-top:0}
+  .login-card button{width:100%;padding:14px;border-radius:12px}
+  .login-card input{padding:14px 12px;border-radius:10px}
+}
+

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="36" viewBox="0 0 300 90" role="img" aria-labelledby="title">
+  <title id="title">RegTech logo</title>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect rx="16" width="300" height="90" fill="none"/>
+  <g transform="translate(18,16)">
+    <circle cx="28" cy="28" r="28" fill="url(#g)"/>
+    <path d="M18 22c4-6 14-6 18 0 2 3 0 8-3 11-2 2-6 4-8 4-2 0-6-2-7-4-3-3-6-8-0-11z" fill="#fff" opacity="0.95"/>
+    <text x="74" y="36" font-family="Inter,Segoe UI,Roboto,Arial" font-size="26" fill="#0f172a" font-weight="700">RegTech</text>
+  </g>
+</svg>
